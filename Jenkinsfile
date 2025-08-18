@@ -2,8 +2,8 @@ pipeline {
     agent any
 
     tools {
-        maven 'Maven3'
-        jdk 'Java17'
+        maven 'Maven3.9'   // nom que tu mets dans Jenkins pour Maven
+        jdk 'jdk-17'       // nom exact pour JDK
     }
 
     stages {
@@ -15,13 +15,13 @@ pipeline {
 
         stage('Build') {
             steps {
-                sh 'mvn clean compile'
+                bat 'mvn clean compile'
             }
         }
 
         stage('Run App') {
             steps {
-                sh 'mvn exec:java -Dexec.mainClass="tpjenkins.App"'
+                bat 'mvn exec:java -Dexec.mainClass="tpjenkins.App"'
             }
         }
     }
