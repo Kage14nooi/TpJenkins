@@ -1,27 +1,23 @@
 pipeline {
     agent any
-
     tools {
-        maven 'Maven3.9'   // nom que tu mets dans Jenkins pour Maven
-        jdk 'jdk-17'       // nom exact pour JDK
+        maven 'apache-maven-3.9.11' // Nom exact défini dans Jenkins pour Maven
+        jdk 'JDK23'                 // Si tu as configuré un JDK dans Jenkins, sinon optionnel
     }
-
     stages {
         stage('Checkout') {
             steps {
-                git branch: 'main', url: 'https://github.com/Kage14nooi/tpjenkins.git'
+                git 'https://github.com/Kage14nooi/tpjenkins.git'
             }
         }
-
         stage('Build') {
             steps {
                 bat 'mvn clean compile'
             }
         }
-
         stage('Run App') {
             steps {
-                bat 'mvn exec:java -Dexec.mainClass="tpjenkins.App"'
+                bat 'echo Run your app here' // Remplace par ta commande réelle pour lancer l’app
             }
         }
     }
