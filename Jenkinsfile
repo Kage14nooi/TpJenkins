@@ -2,7 +2,7 @@ pipeline {
     agent any
     tools {
         maven 'apache-maven-3.9.11' // Nom exact défini dans Jenkins pour Maven
-        jdk 'JDK23'                 // Si tu as configuré un JDK dans Jenkins, sinon optionnel
+        jdk 'jdk-17'                 // Si tu as configuré un JDK dans Jenkins, sinon optionnel
     }
     stages {
         stage('Checkout') {
